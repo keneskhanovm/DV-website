@@ -23,7 +23,7 @@
 
   <main>
     <section class="content-box">
-      <h2>Step 2:Distributions and Time</h2>
+      <h2>Step 2: Distributions and Time</h2>
       <p class="chart-takeaway">Tracking how AI infrastructure demand accelerates over time and how efficiency, water, and carbon metrics vary across facilities and regions.</p>
       <p>Averages alone hide extreme local impacts. Below we examine both time-dependent trajectories (2015&ndash;2035 projections and shifting workload shares) and full statistical distributions across data centres, AI models, and power grids.</p>
     </section>
@@ -33,7 +33,7 @@
       <h2>Global data centre electricity demand could exceed 1,300 TWh by 2035</h2>
       <p class="chart-takeaway">Historical demand (2015&ndash;2024) and IEA scenario uncertainty cone (2025&ndash;2035) comparing Base Case, High AI Growth, and Efficiency trajectories.</p>
       <div class="chart-legend">
-        <span class="legend-item"><span class="legend-swatch swatch-navy"></span> Historical Actual (2015&ndash;2024)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-slate-dark"></span> Historical Actual (2015&ndash;2024)</span>
         <span class="legend-item"><span class="legend-swatch swatch-coral"></span> IEA Base Case Projection</span>
         <span class="legend-item"><span class="legend-swatch swatch-coral-soft"></span> High AI / Efficiency Uncertainty Range</span>
       </div>
@@ -45,6 +45,11 @@
     <section class="chart-card">
       <h2>AI servers are rapidly overtaking traditional workloads inside data centres</h2>
       <p class="chart-takeaway">Evolution of global data centre electricity share by workload category (2018&ndash;2030).</p>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-coral"></span> AI Servers (%)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-teal"></span> Cloud &amp; Web (%)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-slate"></span> Cooling &amp; Overhead (%)</span>
+      </div>
       <div id="chart-stacked-area" class="chart-container"></div>
       <p class="chart-note">Source: IEA / SemiAnalysis / Our World in Data workload decomposition (% of total data centre electricity).</p>
     </section>
@@ -52,16 +57,22 @@
     <!-- 3. BOXPLOT  -->
     <section class="chart-card">
       <h2>Hot climates multiply data centre water intensity more than threefold</h2>
-      <p class="chart-takeaway">Distribution of Water Usage Effectiveness (WUE, litres per kWh) across 60 monitored facilities by climate zone, showing median, IQR, and individual facilities.</p>
-      <div id="chart-boxplot" class="chart-container"></div>
+      <p class="chart-takeaway">Distribution of Water Usage Effectiveness (WUE&mdash;litres of water evaporated per kWh of IT electricity) across 60 monitored facilities by climate zone.</p>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-teal"></span> Cool / Temperate Zones (IQR)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-coral"></span> Hot &amp; Arid Zone (IQR)</span>
+      </div>      <div id="chart-boxplot" class="chart-container"></div>
       <p class="chart-note">Source: Lawrence Berkeley National Laboratory / Uptime Institute regional WUE benchmarks (L/kWh).</p>
     </section>
 
     <!-- 4. VIOLIN PLOT  -->
     <section class="chart-card">
       <h2>Hyperscale AI facilities cluster near 1.15 PUE while legacy centres lag behind</h2>
-      <p class="chart-takeaway">Distribution of energy efficiency (PUE) comparing modern Hyperscale Cloud centres against older Enterprise facilities.</p>
-      <p class="chart-note">Power Usage Effectiveness - PUE</p>
+      <p class="chart-takeaway">Power Usage Effectiveness (PUE&mdash;the ratio of total facility energy to IT equipment energy, where 1.00 is ideal) comparing modern Hyperscale Cloud centres against legacy Enterprise facilities.</p>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-teal"></span> Hyperscale AI &amp; Cloud</span>
+        <span class="legend-item"><span class="legend-swatch swatch-slate-dark"></span> Traditional Enterprise</span>
+      </div>
       <div id="chart-violin" class="chart-container"></div>
       <p class="chart-note">Source: Uptime Institute Global Data Center Survey &amp; Hyperscale Sustainability Reports (1.0 = ideal efficiency).</p>
     </section>
@@ -70,6 +81,10 @@
     <section class="chart-card">
       <h2>Frontier foundation models push training emissions into thousands of tonnes</h2>
       <p class="chart-takeaway">Distribution of estimated training carbon footprint (tCO2e) across 29 notable AI models (2019&ndash;2025), highlighting key frontier releases.</p>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-coral"></span> Highlighted Frontier Releases</span>
+        <span class="legend-item"><span class="legend-swatch swatch-slate-dark"></span> Other Notable AI Models</span>
+      </div>
       <div id="chart-beeswarm" class="chart-container"></div>
       <p class="chart-note">Source: Epoch AI &amp; Stanford AI Index (estimated training CO2-equivalent emissions, logarithmic scale).</p>
     </section>
@@ -78,6 +93,10 @@
     <section class="chart-card">
       <h2>Power grids are decarbonizing slowly while a high-carbon tail persists</h2>
       <p class="chart-takeaway">Ridgeline plot tracking how the distribution of grid carbon intensity (gCO2/kWh) across 40 major data centre hubs shifted from 2018 to 2025.</p>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-slate-dark"></span> Historical Distributions (2018&ndash;2024)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-teal"></span> Current Distribution (2025)</span>
+      </div>
       <div id="chart-ridgeline" class="chart-container"></div>
       <p class="chart-note">Source: Ember Yearly Electricity Data (distribution of carbon intensity across major global cloud regions, 2018&ndash;2025).</p>
     </section>

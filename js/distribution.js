@@ -22,7 +22,7 @@ function positionTooltip(tooltip, event, container) {
     .style("top", Math.max(8, y - 46) + "px");
 }
 
-// 1. line chart with fan projection
+// 1. Line chart with projection fan
 function renderLineFanChart() {
   const historical = [
     { year: 2015, val: 200 },
@@ -53,7 +53,7 @@ function renderLineFanChart() {
   const tooltip = createTooltip(container);
 
   const width = 760, height = 350;
-  const margin = { top: 24, right: 115, bottom: 42, left: 68 };
+  const margin = { top: 24, right: 125, bottom: 42, left: 68 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -113,9 +113,9 @@ function renderLineFanChart() {
     .attr("d", lineBase);
 
   const last = forecast[forecast.length - 1];
-  g.append("text").attr("class", "svg-annotation").attr("x", x(2035) + 6).attr("y", y(last.high) + 4).text("High: 1,980");
-  g.append("text").attr("class", "svg-label-bold").attr("x", x(2035) + 6).attr("y", y(last.base) + 4).text("Base case: 1,320");
-  g.append("text").attr("class", "svg-annotation").attr("x", x(2035) + 6).attr("y", y(last.low) + 4).text("Efficiency: 920");
+  g.append("text").attr("class", "svg-annotation").attr("x", x(2035) + 6).attr("y", y(last.high) + 4).text("High: 1,980 TWh");
+  g.append("text").attr("class", "svg-label-bold").attr("x", x(2035) + 6).attr("y", y(last.base) + 4).text("Base: 1,320 TWh");
+  g.append("text").attr("class", "svg-annotation").attr("x", x(2035) + 6).attr("y", y(last.low) + 4).text("Low: 920 TWh");
 
   g.selectAll(".hist-dot")
     .data(historical)
@@ -126,7 +126,8 @@ function renderLineFanChart() {
     .attr("r", 4)
     .on("mousemove", (event, d) => {
       tooltip.classed("visible", true).html(`<strong>${d.year} (Actual)</strong><br>Demand: ${d.val} TWh`);
-      positionTooltip(tooltip, event, container);   })
+      positionTooltip(tooltip, event, container);
+    })
     .on("mouseleave", () => tooltip.classed("visible", false));
 
   g.selectAll(".fc-dot")
@@ -139,11 +140,12 @@ function renderLineFanChart() {
     .on("mousemove", (event, d) => {
       tooltip.classed("visible", true)
         .html(`<strong>${d.year} (Projection)</strong><br>Base: ${d.base} TWh<br>Range: ${d.low}&ndash;${d.high} TWh`);
-      positionTooltip(tooltip, event, container);  })
+      positionTooltip(tooltip, event, container);
+    })
     .on("mouseleave", () => tooltip.classed("visible", false));
 }
 
-// 2. stacked area chart
+// 2. 100% Stacked Area Chart (Teal + Coral + Light Slate)
 function renderStackedAreaChart() {
   const data = [
     { year: 2018, ai: 8, cloud: 62, cooling: 30 },
@@ -160,14 +162,14 @@ function renderStackedAreaChart() {
   ];
 
   const keys = ["ai", "cloud", "cooling"];
-  const classMap = { ai: "area-coral", cloud: "area-navy", cooling: "area-muted" };
+  const classMap = { ai: "area-coral", cloud: "area-teal", cooling: "area-muted" };
   const series = d3.stack().keys(keys)(data);
 
   const container = document.getElementById("chart-stacked-area");
   const tooltip = createTooltip(container);
 
   const width = 760, height = 320;
-  const margin = { top: 20, right: 125, bottom: 40, left: 55 };
+  const margin = { top: 20, right: 135, bottom: 40, left: 55 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -200,19 +202,12 @@ function renderStackedAreaChart() {
   g.append("g").attr("class", "svg-axis")
     .call(d3.axisLeft(y).ticks(5).tickFormat(d => d + "%"));
 
+  // Direct inline band labels (2018 -> 2030)
+  g.append("text").attr("class", "svg-label-light").attr("x", 12).attr("y", y(38)).text("Cloud & Web (62% in 2018)");
   g.append("text").attr("class", "svg-label-bold").attr("x", innerW + 8).attr("y", y(24)).text("AI Servers (47%)");
-  g.append("text").attr("class", "svg-label").attr("x", innerW + 8).attr("y", y(65)).text("Cloud & Web (35%)");
+  g.append("text").attr("class", "svg-label-teal").attr("x", innerW + 8).attr("y", y(65)).text("Cloud & Web (35%)");
   g.append("text").attr("class", "svg-annotation").attr("x", innerW + 8).attr("y", y(91)).text("Cooling (18%)");
-/*  for left side
-  g.append("text").attr("class", "svg-label-light").attr("x", 8).attr("y", y(4) + 4).text("8%");
-  g.append("text").attr("class", "svg-label-light").attr("x", 8).attr("y", y(39)).text("62%");
-  g.append("text").attr("class", "svg-label-bold").attr("x", 8).attr("y", y(85)).text("30%");
 
-  for right side
-  g.append("text").attr("class", "svg-label-bold").attr("x", innerW + 8).attr("y", y(24)).text("AI Servers: 47%");
-  g.append("text").attr("class", "svg-label").attr("x", innerW + 8).attr("y", y(65)).text("Cloud & Web: 35%");
-  g.append("text").attr("class", "svg-annotation").attr("x", innerW + 8).attr("y", y(91)).text("Cooling: 18%");
-*/ 
   const hoverLine = g.append("line").attr("class", "ref-line-dashed").attr("y1", 0).attr("y2", innerH).attr("opacity", 0);
 
   svg.on("mousemove", (event) => {
@@ -234,7 +229,7 @@ function renderStackedAreaChart() {
   });
 }
 
-// 3. boxplot 
+// 3. Boxplot + Jittered Individual Facilities
 function renderBoxplotJitter() {
   const groups = [
     {
@@ -255,7 +250,7 @@ function renderBoxplotJitter() {
   ];
 
   function pseudoJitter(idx) {
-    return (((idx * 37) % 19) / 19 - 0.5) * 28;
+    return (((idx * 37) % 19) / 19 - 0.5) * 30;
   }
 
   const stats = groups.map(g => {
@@ -272,8 +267,8 @@ function renderBoxplotJitter() {
   const container = document.getElementById("chart-boxplot");
   const tooltip = createTooltip(container);
 
-  const width = 760, height = 340;
-  const margin = { top: 24, right: 35, bottom: 58, left: 72 };
+  const width = 760, height = 345;
+  const margin = { top: 24, right: 65, bottom: 58, left: 72 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -285,7 +280,7 @@ function renderBoxplotJitter() {
 
   const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
-  const x = d3.scaleBand().domain(stats.map(d => d.zone)).range([0, innerW]).padding(0.42);
+  const x = d3.scaleBand().domain(stats.map(d => d.zone)).range([0, innerW]).padding(0.45);
   const y = d3.scaleLinear().domain([0, 3.2]).range([innerH, 0]);
 
   g.append("g").attr("class", "svg-grid")
@@ -294,7 +289,7 @@ function renderBoxplotJitter() {
 
   const xAxisG = g.append("g").attr("class", "svg-axis")
     .attr("transform", `translate(0,${innerH})`)
-    .call(d3.axisBottom(x)); // divide into two line
+    .call(d3.axisBottom(x));
 
   xAxisG.selectAll(".tick text").each(function() {
     const text = d3.select(this);
@@ -313,7 +308,7 @@ function renderBoxplotJitter() {
 
   stats.forEach(d => {
     const cx = x(d.zone) + x.bandwidth() / 2;
-    const boxW = Math.min(72, x.bandwidth());
+    const boxW = Math.min(64, x.bandwidth());
 
     g.append("line")
       .attr("class", "boxplot-whisker")
@@ -341,31 +336,43 @@ function renderBoxplotJitter() {
       })
       .on("mouseleave", () => tooltip.classed("visible", false));
 
+    g.selectAll(null)
+      .data(d.sorted)
+      .join("circle")
+      .attr("class", "jitter-dot")
+      .attr("cx", (_, i) => cx + pseudoJitter(i))
+      .attr("cy", val => y(val))
+      .attr("r", 3)
+      .on("mousemove", (event, val) => {
+        tooltip.classed("visible", true)
+          .html(`<strong>Facility Sample</strong><br>${d.zone}<br>WUE: ${val.toFixed(2)} L/kWh`);
+        positionTooltip(tooltip, event, container);
+      })
+      .on("mouseleave", () => tooltip.classed("visible", false));
+
     g.append("line")
       .attr("class", "boxplot-median")
       .attr("x1", cx - boxW / 2).attr("x2", cx + boxW / 2)
       .attr("y1", y(d.median)).attr("y2", y(d.median));
 
     g.append("text")
-      .attr("class", d.highlight ? "svg-label-bold" : "svg-label")
+      .attr("class", d.highlight ? "svg-label-bold" : "svg-label-teal")
       .attr("x", cx + boxW / 2 + 8)
       .attr("y", y(d.median) + 4)
       .text("Med: " + d.median.toFixed(2));
-
   });
 }
 
-// 4. violin plot
-
+// 4. Violin Plot (Clean external labels, clipped strictly to data range)
 function renderViolinPlot() {
   const datasets = [
     {
-      label: "Hyperscale AI & Cloud Facilities",
+      label: "Hyperscale AI & Cloud (Modern)",
       highlight: true,
       values: [1.08, 1.10, 1.11, 1.12, 1.12, 1.13, 1.14, 1.14, 1.15, 1.15, 1.16, 1.16, 1.17, 1.18, 1.19, 1.20, 1.22, 1.25, 1.28, 1.32]
     },
     {
-      label: "Traditional Enterprise Data Centres",
+      label: "Traditional Enterprise (Legacy)",
       highlight: false,
       values: [1.28, 1.35, 1.40, 1.44, 1.48, 1.50, 1.52, 1.55, 1.56, 1.58, 1.60, 1.62, 1.65, 1.68, 1.72, 1.75, 1.80, 1.85, 1.92, 2.02]
     }
@@ -381,8 +388,8 @@ function renderViolinPlot() {
   const container = document.getElementById("chart-violin");
   const tooltip = createTooltip(container);
 
-  const width = 760, height = 330;
-  const margin = { top: 24, right: 40, bottom: 45, left: 72 };
+  const width = 760, height = 340;
+  const margin = { top: 24, right: 65, bottom: 54, left: 72 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -394,41 +401,63 @@ function renderViolinPlot() {
 
   const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
-  const x = d3.scaleBand().domain(datasets.map(d => d.label)).range([0, innerW]).padding(0.35);
+  const x = d3.scaleBand().domain(datasets.map(d => d.label)).range([0, innerW]).padding(0.42);
   const y = d3.scaleLinear().domain([1.0, 2.15]).range([innerH, 0]);
 
   g.append("g").attr("class", "svg-grid")
     .call(d3.axisLeft(y).ticks(6).tickSize(-innerW).tickFormat(""))
     .select(".domain").remove();
 
-  g.append("g").attr("class", "svg-axis")
+  const xAxisG = g.append("g").attr("class", "svg-axis")
     .attr("transform", `translate(0,${innerH})`)
     .call(d3.axisBottom(x));
 
-    g.append("g").attr("class", "svg-axis")
+  xAxisG.selectAll(".tick text").each(function() {
+    const text = d3.select(this);
+    const parts = text.text().split(" (");
+    if (parts.length === 2) {
+      text.text(parts[0]);
+      text.append("tspan")
+        .attr("x", 0)
+        .attr("dy", "1.35em")
+        .text("(" + parts[1]);
+    }
+  });
+
+  g.append("g").attr("class", "svg-axis")
     .call(d3.axisLeft(y).ticks(6).tickFormat(d => d.toFixed(2)));
+
+  // Ideal PUE = 1.00 baseline
+  g.append("line")
+    .attr("class", "ref-line-dashed")
+    .attr("x1", 0).attr("x2", innerW)
+    .attr("y1", y(1.0)).attr("y2", y(1.0));
 
   g.append("text")
     .attr("class", "svg-annotation")
-    .attr("transform", "rotate(-90)")
-    .attr("x", -innerH / 2)
-    .attr("y", -48)
-    .attr("text-anchor", "middle")
-    .text("PUE (1.0 = ideal efficiency)");
-
-
-  const thresholds = y.ticks(35);
+    .attr("x", innerW)
+    .attr("y", y(1.0) - 6)
+    .attr("text-anchor", "end")
+    .text("Theoretical Ideal PUE = 1.00");
 
   datasets.forEach(d => {
-    const density = kde(epanechnikov(0.08), thresholds, d.values);
+    const sorted = [...d.values].sort(d3.ascending);
+    const minVal = d3.min(sorted);
+    const maxVal = d3.max(sorted);
+    const q1 = d3.quantile(sorted, 0.25);
+    const med = d3.quantile(sorted, 0.5);
+    const q3 = d3.quantile(sorted, 0.75);
+
+    // Sample KDE strictly within [minVal - 0.04, maxVal + 0.04] so tails close cleanly
+    const localThresholds = d3.range(Math.max(1.01, minVal - 0.05), Math.min(2.12, maxVal + 0.05), 0.015);
+    const density = kde(epanechnikov(0.08), localThresholds, d.values);
     const maxDens = d3.max(density, p => p[1]);
     const halfW = x.bandwidth() / 2;
     const xNum = d3.scaleLinear().domain([-maxDens, maxDens]).range([0, x.bandwidth()]);
 
-    const sorted = [...d.values].sort(d3.ascending);
-    const q1 = d3.quantile(sorted, 0.25);
-    const med = d3.quantile(sorted, 0.5);
-    const q3 = d3.quantile(sorted, 0.75);
+    // Width of the violin specifically at the median height so label sits outside the shape
+    const medDens = d3.mean(d.values, v => epanechnikov(0.08)(med - v));
+    const rightEdgeAtMed = xNum(medDens);
 
     const group = g.append("g").attr("transform", `translate(${x(d.label)},0)`);
 
@@ -440,7 +469,7 @@ function renderViolinPlot() {
 
     group.append("path")
       .datum(density)
-      .attr("class", d.highlight ? "violin-coral" : "violin-navy")
+      .attr("class", d.highlight ? "violin-teal" : "violin-slate")
       .attr("d", area)
       .on("mousemove", (event) => {
         tooltip.classed("visible", true)
@@ -452,13 +481,13 @@ function renderViolinPlot() {
     group.append("line")
       .attr("class", "violin-spine")
       .attr("x1", halfW).attr("x2", halfW)
-      .attr("y1", y(d3.min(sorted))).attr("y2", y(d3.max(sorted)));
+      .attr("y1", y(minVal)).attr("y2", y(maxVal));
 
     group.append("rect")
       .attr("class", "violin-iqr")
-      .attr("x", halfW - 6)
+      .attr("x", halfW - 5)
       .attr("y", y(q3))
-      .attr("width", 12)
+      .attr("width", 10)
       .attr("height", y(q1) - y(q3))
       .attr("rx", 2);
 
@@ -468,15 +497,21 @@ function renderViolinPlot() {
       .attr("cy", y(med))
       .attr("r", 4);
 
+    // Connector tick + clean label placed outside the violin curve
+    group.append("line")
+      .attr("class", "ref-line-dashed")
+      .attr("x1", halfW + 6).attr("x2", rightEdgeAtMed + 8)
+      .attr("y1", y(med)).attr("y2", y(med));
+
     group.append("text")
-      .attr("class", d.highlight ? "svg-label-bold" : "svg-label")
-      .attr("x", halfW + 16)
+      .attr("class", d.highlight ? "svg-label-teal" : "svg-label")
+      .attr("x", rightEdgeAtMed + 12)
       .attr("y", y(med) + 4)
-      .text("Median: " + med.toFixed(2));
+      .text("Med: " + med.toFixed(2));
   });
 }
 
-// 5. beeswarm plot
+// 5. Beeswarm Plot (Collision-free label placement)
 function renderBeeswarmPlot() {
   const models = [
     { name: "BERT-Large (2019)", co2: 1.4, featured: false },
@@ -494,7 +529,7 @@ function renderBeeswarmPlot() {
     { name: "PaLM (540B)", co2: 270, featured: false },
     { name: "LLaMA-1 (65B)", co2: 310, featured: false },
     { name: "Stable Diffusion XL", co2: 380, featured: false },
-    { name: "GPT-3 (175B)", co2: 552, featured: true },
+    { name: "GPT-3 (175B)", co2: 552, featured: true, labelOffsetY: -22 },
     { name: "Falcon-180B", co2: 640, featured: false },
     { name: "Llama 2 (70B)", co2: 710, featured: false },
     { name: "Mistral Large", co2: 890, featured: false },
@@ -504,17 +539,17 @@ function renderBeeswarmPlot() {
     { name: "Command R+", co2: 1950, featured: false },
     { name: "Grok-1 (314B)", co2: 2400, featured: false },
     { name: "DeepSeek-V3", co2: 2850, featured: false },
-    { name: "Llama 3.1 (405B)", co2: 3900, featured: true },
+    { name: "Llama 3.1 (405B)", co2: 3900, featured: true, labelOffsetY: 36 },
     { name: "Gemini 1.5 Pro", co2: 4600, featured: false },
-    { name: "GPT-4", co2: 6900, featured: true },
+    { name: "GPT-4", co2: 6900, featured: true, labelOffsetY: -22 },
     { name: "Frontier Reasoning Cluster", co2: 9800, featured: false }
   ];
 
   const container = document.getElementById("chart-beeswarm");
   const tooltip = createTooltip(container);
 
-  const width = 760, height = 270;
-  const margin = { top: 34, right: 35, bottom: 45, left: 35 };
+  const width = 760, height = 310;
+  const margin = { top: 42, right: 35, bottom: 45, left: 35 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -540,8 +575,9 @@ function renderBeeswarmPlot() {
 
   g.append("text")
     .attr("class", "svg-annotation")
-    .attr("x", x(medianVal) + 6)
+    .attr("x", x(medianVal) - 8)
     .attr("y", 10)
+    .attr("text-anchor", "end")
     .text(`Median: ${medianVal} tCO2e`);
 
   const radius = 6.5;
@@ -558,6 +594,23 @@ function renderBeeswarmPlot() {
     placed.push({ ...m, cx, cy });
   });
 
+  // Leader lines for featured labels so labels never collide with adjacent dots
+  placed.filter(d => d.featured).forEach(d => {
+    const targetY = d.cy + d.labelOffsetY;
+    g.append("line")
+      .attr("class", "leader-line")
+      .attr("x1", d.cx).attr("x2", d.cx)
+      .attr("y1", d.cy + (d.labelOffsetY > 0 ? radius : -radius))
+      .attr("y2", targetY + (d.labelOffsetY > 0 ? -11 : 4));
+
+    g.append("text")
+      .attr("class", "svg-label-bold")
+      .attr("x", d.cx)
+      .attr("y", targetY)
+      .attr("text-anchor", "middle")
+      .text(d.name.split(" (")[0]);
+  });
+
   g.selectAll("circle")
     .data(placed)
     .join("circle")
@@ -571,18 +624,9 @@ function renderBeeswarmPlot() {
       positionTooltip(tooltip, event, container);
     })
     .on("mouseleave", () => tooltip.classed("visible", false));
-
-  placed.filter(d => d.featured).forEach(d => {
-    g.append("text")
-      .attr("class", "svg-label-bold")
-      .attr("x", d.cx)
-      .attr("y", d.cy - 12)
-      .attr("text-anchor", "middle")
-      .text(d.name.split(" (")[0]);
-  });
 }
 
-// 6. ridgeline plot
+// 6. Ridgeline Plot
 function renderRidgelinePlot() {
   const years = [
     { year: "2018", highlight: false, values: [45, 70, 120, 190, 240, 290, 340, 380, 410, 430, 450, 470, 490, 520, 560, 610, 650, 690] },
@@ -602,8 +646,8 @@ function renderRidgelinePlot() {
   const container = document.getElementById("chart-ridgeline");
   const tooltip = createTooltip(container);
 
-  const width = 760, height = 340;
-  const margin = { top: 45, right: 35, bottom: 42, left: 75 };
+  const width = 760, height = 365;
+  const margin = { top: 64, right: 35, bottom: 42, left: 75 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -616,7 +660,7 @@ function renderRidgelinePlot() {
   const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
   const x = d3.scaleLinear().domain([0, 750]).range([0, innerW]);
-  const yBand = d3.scaleBand().domain(years.map(d => d.year)).range([0, innerH]).paddingInner(0.15);
+  const yBand = d3.scaleBand().domain(years.map(d => d.year)).range([0, innerH]).paddingInner(0.18);
 
   g.append("g").attr("class", "svg-axis")
     .attr("transform", `translate(0,${innerH})`)
@@ -634,7 +678,7 @@ function renderRidgelinePlot() {
   }));
 
   const maxDens = d3.max(allDensities, d => d3.max(d.density, p => p[1]));
-  const yCurve = d3.scaleLinear().domain([0, maxDens]).range([0, -yBand.bandwidth() * 1.65]);
+  const yCurve = d3.scaleLinear().domain([0, maxDens]).range([0, -yBand.bandwidth() * 1.38]);
 
   allDensities.forEach(yr => {
     const baseline = yBand(yr.year) + yBand.bandwidth();
@@ -648,7 +692,7 @@ function renderRidgelinePlot() {
 
     ridgeGroup.append("path")
       .datum(yr.density)
-      .attr("class", yr.highlight ? "ridge-coral" : "ridge-navy")
+      .attr("class", yr.highlight ? "ridge-teal" : "ridge-navy")
       .attr("d", area)
       .on("mousemove", (event) => {
         tooltip.classed("visible", true)
@@ -656,5 +700,19 @@ function renderRidgelinePlot() {
         positionTooltip(tooltip, event, container);
       })
       .on("mouseleave", () => tooltip.classed("visible", false));
+
+    const medDens = d3.mean(yr.values, d => epanechnikov(75)(yr.median - d));
+    ridgeGroup.append("line")
+      .attr("class", "ref-line-dashed")
+      .attr("x1", x(yr.median)).attr("x2", x(yr.median))
+      .attr("y1", 0).attr("y2", yCurve(medDens));
+
+    if (yr.year === "2018" || yr.year === "2025") {
+      ridgeGroup.append("text")
+        .attr("class", yr.highlight ? "svg-label-teal" : "svg-annotation")
+        .attr("x", x(yr.median) + 6)
+        .attr("y", yCurve(medDens) - 6)
+        .text(`Med: ${Math.round(yr.median)} g`);
+    }
   });
 }

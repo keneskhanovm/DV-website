@@ -243,6 +243,7 @@ section h2 {
 .swatch-gray { background-color: var(--muted); }
 .swatch-teal { background-color: var(--teal); }
 .swatch-slate { background-color: #e2e8f0; }
+.swatch-coral { background-color: var(--coral); }
 
 .btn-link {
   display: inline-block;
@@ -376,15 +377,18 @@ section h2 {
   stroke: #ffffff;
   stroke-width: 2px;
 }
-/*updated 27 Nov*/
 /* distirbution svg class  */
-.swatch-navy { background-color: var(--blue); }
-.swatch-coral-soft { background-color: rgba(224, 79, 51, 0.25); border: 1px solid var(--coral); }
-
+.swatch-slate-dark { background-color: #475569; }
+.swatch-coral-soft { background-color: rgba(224, 79, 51, 0.22); border: 1px solid var(--coral); }
 .ref-line-dashed {
   stroke: #94a3b8;
   stroke-width: 1.5px;
   stroke-dasharray: 4 4;
+}
+
+.leader-line {
+  stroke: var(--coral);
+  stroke-width: 1.2px;
 }
 
 .fan-area {
@@ -393,7 +397,7 @@ section h2 {
 
 .line-navy {
   fill: none;
-  stroke: var(--blue);
+  stroke: #334155;
   stroke-width: 3px;
 }
 
@@ -405,7 +409,7 @@ section h2 {
 }
 
 .dot-navy {
-  fill: var(--blue);
+  fill: #334155;
   stroke: #ffffff;
   stroke-width: 1.5px;
 }
@@ -416,10 +420,10 @@ section h2 {
   stroke-width: 1.5px;
 }
 
-/* Stacked area */
-.area-coral { fill: rgba(224, 79, 51, 0.85); }
-.area-navy { fill: rgba(0, 38, 119, 0.82); }
-.area-muted { fill: rgba(154, 165, 180, 0.75); }
+/* Stacked area: Coral (AI) + Teal (Cloud) + Light Slate (Cooling) */
+.area-coral { fill: rgba(224, 79, 51, 0.88); }
+.area-teal { fill: rgba(27, 127, 121, 0.85); }
+.area-muted { fill: #cbd5e1; }
 
 /* Boxplot */
 .boxplot-whisker {
@@ -428,13 +432,13 @@ section h2 {
 }
 
 .boxplot-box-navy {
-  fill: rgba(0, 38, 119, 0.22);
-  stroke: var(--blue);
+  fill: rgba(27, 127, 121, 0.22);
+  stroke: var(--teal);
   stroke-width: 2px;
 }
 
 .boxplot-box-coral {
-  fill: rgba(224, 79, 51, 0.25);
+  fill: rgba(224, 79, 51, 0.24);
   stroke: var(--coral);
   stroke-width: 2px;
 }
@@ -449,16 +453,16 @@ section h2 {
   opacity: 0.65;
 }
 
-/* Violin plot */
-.violin-navy {
-  fill: rgba(0, 38, 119, 0.25);
-  stroke: var(--blue);
+/* Violin plot: Teal (Efficient Hyperscale) vs Slate (Legacy Enterprise) */
+.violin-teal {
+  fill: rgba(27, 127, 121, 0.26);
+  stroke: var(--teal);
   stroke-width: 2px;
 }
 
-.violin-coral {
-  fill: rgba(224, 79, 51, 0.28);
-  stroke: var(--coral);
+.violin-slate {
+  fill: rgba(100, 116, 139, 0.24);
+  stroke: #475569;
   stroke-width: 2px;
 }
 
@@ -477,10 +481,17 @@ section h2 {
   stroke-width: 2px;
 }
 
+.svg-label-teal {
+  font-family: "Roboto Slab", serif;
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--teal);
+}
+
 /* Beeswarm plot */
 .bee-dot-navy {
-  fill: var(--blue);
-  opacity: 0.78;
+  fill: #475569;
+  opacity: 0.82;
   stroke: #ffffff;
   stroke-width: 1.2px;
 }
@@ -493,21 +504,21 @@ section h2 {
 
 /* Ridgeline plot */
 .ridge-navy {
-  fill: rgba(0, 38, 119, 0.28);
-  stroke: var(--blue);
+  fill: rgba(100, 116, 139, 0.26);
+  stroke: #475569;
   stroke-width: 1.8px;
   transition: opacity 0.2s ease;
 }
 
-.ridge-coral {
-  fill: rgba(224, 79, 51, 0.42);
-  stroke: var(--coral);
+.ridge-teal {
+  fill: rgba(27, 127, 121, 0.34);
+  stroke: var(--teal);
   stroke-width: 2.2px;
   transition: opacity 0.2s ease;
 }
 
 .ridge-navy:hover,
-.ridge-coral:hover {
+.ridge-teal:hover {
   opacity: 0.85;
 }
 /*until here*/ 
@@ -742,7 +753,7 @@ footer {
   .image-side,
   .viz-text,
   .viz-placeholder,
-  .idiom-card {
+  .idiom-grid {
     flex: 1 1 100%;
     width: 100%;
   }
@@ -759,5 +770,11 @@ footer {
   .resources-table td {
     padding: 0.75rem;
     font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .idiom-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
