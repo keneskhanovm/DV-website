@@ -1,12 +1,47 @@
+/* Light theme (UniGe-inspired neutral cool slate background) */
 :root {
   --blue: #002677;
-  --coral: #e04f33;
+  --unige-navy: #002677;
+  --unige-navy-soft: #1a4094;
+  --yellow: #f4da40;
+  --bg: #edf1f7;          /* subtle UniGe cool-slate neutral */
+  --surface: #ffffff;     /* crisp cards & chart containers */
+  --surface-alt: #e3e9f2; /* subtle hover / navbar surface */
+  --light-bg: #f9fbfe;    /* card/section background */
+  --border: #d0d9e6;
+  --border-light: #d0d9e6;
+  --ink: #162032;
+  --muted: #526075;
   --teal: #1b7f79;
-  --yellow: #F4DA40;
-  --ink: #25282A;
-  --muted: #9aa5b4;
-  --light-bg: #f9f9f9;
-  --border-light: #e0e4eb;
+  --coral: #e04f33;
+  --grid: #d8e0ec;
+  --map-ocean: #e8eef5;
+  --map-nodata: #d8e0ea;
+  --tooltip-bg: #0f172a;
+  --tooltip-ink: #f8fafc;
+}
+
+/* Dark theme (Deep UniGe midnight navy) */
+[data-theme="dark"] {
+  --blue: #0f2557;
+  --unige-navy: #7aa7ff;
+  --unige-navy-soft: #a3c2ff;
+  --yellow: #f4da40;
+  --bg: #0b1220;
+  --surface: #131c31;
+  --surface-alt: #1b2742;
+  --light-bg: #131c31;
+  --border: #263554;
+  --border-light: #263554;
+  --ink: #e8eef7;
+  --muted: #98a8c0;
+  --teal: #3ec1b8;
+  --coral: #ff7a5e;
+  --grid: #24324d;
+  --map-ocean: #0f182a;
+  --map-nodata: #25334f;
+  --tooltip-bg: #f1f5f9;
+  --tooltip-ink: #0f172a;
 }
 
 *, *::before, *::after {
@@ -18,12 +53,13 @@ body {
   font-family: "Fira Sans", sans-serif;
   line-height: 1.6;
   color: var(--ink);
-  background-color: #ffffff;
+  background-color: var(--bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3 {
   font-family: "Roboto Slab", serif;
-  color: var(--blue);
+  color: var(--unige-navy);
 }
 
 header {
@@ -47,11 +83,12 @@ header h1 {
 
 /* Navigation bar */
 .navbar {
-  background-color: #f4f6f9;
+  background-color: var(--surface-alt);
   border-bottom: 2px solid var(--border-light);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 0.35rem;
   padding: 0.75rem 1rem 0;
 }
@@ -59,7 +96,7 @@ header h1 {
 .navbar a {
   font-family: "Roboto Slab", serif;
   text-decoration: none;
-  color: var(--blue);
+  color: var(--unige-navy);
   font-weight: 700;
   font-size: 0.95rem;
   padding: 0.6rem 1rem;
@@ -70,18 +107,37 @@ header h1 {
 }
 
 .navbar a:hover {
-  background-color: rgba(244, 218, 64, 0.25);
+  background-color: rgba(244, 218, 64, 0.22);
   color: var(--ink);
 }
 
 .navbar a.active {
-  background-color: #ffffff;
-  color: var(--blue);
+  background-color: var(--surface);
+  color: var(--unige-navy);
   border-color: var(--border-light);
   border-top: 3px solid var(--yellow);
   margin-bottom: -2px;
 }
-/* ============================================== */
+
+/* Theme toggle button inside navbar */
+.theme-toggle {
+  margin-left: 0.5rem;
+  margin-bottom: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--unige-navy);
+}
 
 /* Main content area */
 main {
@@ -100,9 +156,11 @@ section h2 {
 .content-box,
 .content-section {
   background: var(--light-bg);
+  border: 1px solid var(--border);
   padding: 1.5rem 2rem;
   border-radius: 8px;
   margin-bottom: 2rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* Top split block on About page */
@@ -112,6 +170,7 @@ section h2 {
   gap: 2rem;
   align-items: center;
   background: var(--light-bg);
+  border: 1px solid var(--border);
   padding: 2rem;
   border-radius: 8px;
   margin-bottom: 2rem;
@@ -139,6 +198,7 @@ section h2 {
   gap: 2rem;
   align-items: center;
   background: var(--light-bg);
+  border: 1px solid var(--border);
   padding: 2rem;
   border-radius: 8px;
   margin-bottom: 2rem;
@@ -163,15 +223,15 @@ section h2 {
   flex: 1 1 280px;
   min-width: 0;
   height: 280px;
-  background-color: #e2e8f0;
-  border: 2px dashed #cbd5e1;
+  background-color: var(--surface-alt);
+  border: 2px dashed var(--border);
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 1rem;
-  color: #64748b;
+  color: var(--muted);
   font-family: "Roboto Slab", serif;
   font-weight: 700;
 }
@@ -183,6 +243,7 @@ section h2 {
   border-radius: 8px;
   padding: 1.75rem 2rem;
   margin-bottom: 2.25rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .chart-takeaway {
@@ -194,18 +255,19 @@ section h2 {
 
 .chart-note {
   font-size: 0.88rem;
-  color: #525860;
+  color: var(--muted);
   margin: 0.75rem 0 0;
 }
 
 .chart-container {
   position: relative;
   width: 100%;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-light);
   border-radius: 6px;
   padding: 1rem;
   margin-top: 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .chart-container svg {
@@ -236,13 +298,13 @@ section h2 {
   display: inline-block;
 }
 
-/*Colors on Comparison graph*/
+/* Colors on Comparison graph */
 .swatch-blue { background-color: var(--coral); }
 .swatch-navy { background-color: var(--blue); }
 .swatch-yellow { background-color: var(--yellow); border: 1px solid #c9b024; }
 .swatch-gray { background-color: var(--muted); }
 .swatch-teal { background-color: var(--teal); }
-.swatch-slate { background-color: #e2e8f0; }
+.swatch-slate { background-color: var(--surface-alt); }
 .swatch-coral { background-color: var(--coral); }
 
 .btn-link {
@@ -267,18 +329,18 @@ section h2 {
 /* SVG styles */
 .svg-axis path,
 .svg-axis line {
-  stroke: #cbd5e1;
+  stroke: var(--grid);
   stroke-width: 1px;
 }
 
 .svg-axis text {
   font-family: "Fira Sans", sans-serif;
   font-size: 13px;
-  fill: var(--ink);
+  fill: var(--muted);
 }
 
 .svg-grid line {
-  stroke: #eef2f6;
+  stroke: var(--grid);
   stroke-width: 1px;
 }
 
@@ -310,7 +372,7 @@ section h2 {
 .svg-annotation {
   font-family: "Fira Sans", sans-serif;
   font-size: 12.5px;
-  fill: #475569;
+  fill: var(--muted);
 }
 
 /* Start-with-gray + Coral focal accent */
@@ -345,7 +407,7 @@ section h2 {
 
 /* Heatmap sequential warm luminance scale */
 .heat-cell {
-  stroke: #ffffff;
+  stroke: var(--surface);
   stroke-width: 2px;
 }
 .heat-0 { fill: #f1f5f9; }
@@ -356,32 +418,34 @@ section h2 {
 .heat-5 { fill: #7f1d12; }
 
 /* Waffle cells */
-.waffle-rest { fill: #e2e8f0; }
+.waffle-rest { fill: var(--surface-alt); }
 .waffle-dc { fill: var(--blue); }
 .waffle-ai { fill: var(--coral); }
 
 /* Dumbbell plot */
 .dumbbell-line {
-  stroke: #64748b;
+  stroke: var(--muted);
   stroke-width: 3px;
 }
 
 .dumbbell-dot-start {
   fill: var(--blue);
-  stroke: #ffffff;
+  stroke: var(--surface);
   stroke-width: 2px;
 }
 
 .dumbbell-dot-end {
   fill: var(--coral);
-  stroke: #ffffff;
+  stroke: var(--surface);
   stroke-width: 2px;
 }
-/* distirbution svg class  */
+
+/* Distribution SVG classes */
 .swatch-slate-dark { background-color: #475569; }
 .swatch-coral-soft { background-color: rgba(224, 79, 51, 0.22); border: 1px solid var(--coral); }
+
 .ref-line-dashed {
-  stroke: #94a3b8;
+  stroke: var(--muted);
   stroke-width: 1.5px;
   stroke-dasharray: 4 4;
 }
@@ -397,7 +461,7 @@ section h2 {
 
 .line-navy {
   fill: none;
-  stroke: #334155;
+  stroke: var(--unige-navy);
   stroke-width: 3px;
 }
 
@@ -409,21 +473,21 @@ section h2 {
 }
 
 .dot-navy {
-  fill: #334155;
-  stroke: #ffffff;
+  fill: var(--unige-navy);
+  stroke: var(--surface);
   stroke-width: 1.5px;
 }
 
 .dot-coral {
   fill: var(--coral);
-  stroke: #ffffff;
+  stroke: var(--surface);
   stroke-width: 1.5px;
 }
 
 /* Stacked area: Coral (AI) + Teal (Cloud) + Light Slate (Cooling) */
 .area-coral { fill: rgba(224, 79, 51, 0.88); }
 .area-teal { fill: rgba(27, 127, 121, 0.85); }
-.area-muted { fill: #cbd5e1; }
+.area-muted { fill: #94a3b8; }
 
 /* Boxplot */
 .boxplot-whisker {
@@ -453,7 +517,7 @@ section h2 {
   opacity: 0.65;
 }
 
-/* Violin plot: Teal (Efficient Hyperscale) vs Slate (Legacy Enterprise) */
+/* Violin plot */
 .violin-teal {
   fill: rgba(27, 127, 121, 0.26);
   stroke: var(--teal);
@@ -462,7 +526,7 @@ section h2 {
 
 .violin-slate {
   fill: rgba(100, 116, 139, 0.24);
-  stroke: #475569;
+  stroke: var(--muted);
   stroke-width: 2px;
 }
 
@@ -476,7 +540,7 @@ section h2 {
 }
 
 .violin-median-dot {
-  fill: #ffffff;
+  fill: var(--surface);
   stroke: var(--ink);
   stroke-width: 2px;
 }
@@ -490,22 +554,22 @@ section h2 {
 
 /* Beeswarm plot */
 .bee-dot-navy {
-  fill: #475569;
-  opacity: 0.82;
-  stroke: #ffffff;
+  fill: var(--muted);
+  opacity: 0.85;
+  stroke: var(--surface);
   stroke-width: 1.2px;
 }
 
 .bee-dot-coral {
   fill: var(--coral);
-  stroke: #ffffff;
+  stroke: var(--surface);
   stroke-width: 1.5px;
 }
 
 /* Ridgeline plot */
 .ridge-navy {
   fill: rgba(100, 116, 139, 0.26);
-  stroke: #475569;
+  stroke: var(--muted);
   stroke-width: 1.8px;
   transition: opacity 0.2s ease;
 }
@@ -521,20 +585,19 @@ section h2 {
 .ridge-teal:hover {
   opacity: 0.85;
 }
-/*until here*/ 
 
 /* Interactive Tooltip */
 .viz-tooltip {
   position: absolute;
   pointer-events: none;
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-ink);
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
   font-size: 0.85rem;
   line-height: 1.4;
   border-left: 3px solid var(--yellow);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   opacity: 0;
   transition: opacity 0.15s ease;
   z-index: 10;
@@ -550,7 +613,7 @@ section h2 {
   margin-top: 1.5rem;
   border-radius: 8px;
   border: 1px solid var(--border-light);
-  background-color: #ffffff;
+  background-color: var(--surface);
 }
 
 .resources-table {
@@ -588,16 +651,16 @@ section h2 {
 }
 
 .resources-table tbody tr:nth-child(even) {
-  background-color: #f9fafb;
+  background-color: var(--surface-alt);
 }
 
 .resources-table tbody tr:hover {
-  background-color: rgba(244, 218, 64, 0.15);
+  background-color: rgba(244, 218, 64, 0.14);
   transition: background-color 0.15s ease;
 }
 
 .resources-table a {
-  color: var(--blue);
+  color: var(--unige-navy);
   font-weight: 500;
   text-decoration: none;
   border-bottom: 2px solid rgba(244, 218, 64, 0.6);
@@ -606,7 +669,7 @@ section h2 {
 
 .resources-table a:hover {
   background-color: rgba(244, 218, 64, 0.35);
-  border-bottom-color: var(--blue);
+  border-bottom-color: var(--unige-navy);
 }
 
 /* Concerns list */
@@ -623,21 +686,21 @@ section h2 {
 }
 
 .concerns-list li {
-  background-color: #f9fafb;
+  background-color: var(--surface-alt);
   border: 1px solid var(--border-light);
-  border-left: 4px solid var(--blue);
+  border-left: 4px solid var(--unige-navy);
   border-radius: 6px;
   padding: 1rem 1.25rem;
   transition: border-left-color 0.2s ease, background-color 0.2s ease;
 }
 
 .concerns-list li:hover {
-  background-color: #ffffff;
+  background-color: var(--surface);
   border-left-color: var(--yellow);
 }
 
 .concerns-list strong {
-  color: var(--blue);
+  color: var(--unige-navy);
   font-family: "Roboto Slab", serif;
   font-weight: 700;
 }
@@ -677,9 +740,9 @@ footer {
 }
 
 .idiom-card {
-  background-color: #ffffff;
+  background-color: var(--surface);
   border: 1px solid var(--border-light);
-  border-top: 3px solid var(--blue);
+  border-top: 3px solid var(--unige-navy);
   border-radius: 6px;
   padding: 0.75rem 0.5rem;
   text-align: center;
@@ -696,7 +759,7 @@ footer {
 .idiom-card:hover {
   transform: translateY(-2px);
   border-top-color: var(--yellow);
-  box-shadow: 0 5px 12px rgba(0, 38, 119, 0.1);
+  box-shadow: 0 5px 12px rgba(0, 38, 119, 0.12);
 }
 
 .idiom-icon {
@@ -709,9 +772,92 @@ footer {
   font-family: "Roboto Slab", serif;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--blue);
+  color: var(--unige-navy);
   line-height: 1.2;
 }
+
+/* Map (Spatial Data) */
+.map-sphere {
+  fill: var(--map-ocean);
+  stroke: var(--border);
+  stroke-width: 1px;
+}
+
+.map-graticule {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 0.6px;
+}
+
+.map-country {
+  stroke: var(--surface);
+  stroke-width: 0.6px;
+  transition: opacity 0.15s ease;
+}
+
+.map-country:hover {
+  stroke: var(--ink);
+  stroke-width: 1.2px;
+}
+
+/* Sequential carbon intensity scale (Clean Teal -> Neutral -> High-Carbon Coral) */
+.carbon-nodata { fill: var(--map-nodata); }
+.carbon-low    { fill: #99d5cf; } /* < 100 gCO2/kWh */
+.carbon-midlow { fill: #d9ead3; } /* 100–250 gCO2/kWh */
+.carbon-mid    { fill: #fde8df; } /* 250–400 gCO2/kWh */
+.carbon-high   { fill: #f4a58d; } /* 400–550 gCO2/kWh */
+.carbon-vhigh  { fill: #d6492a; } /* > 550 gCO2/kWh */
+
+.hub-bubble {
+  fill: rgba(0, 38, 119, 0.78);
+  stroke: #ffffff;
+  stroke-width: 1.3px;
+  transition: fill 0.15s ease, stroke-width 0.15s ease;
+}
+
+.hub-bubble:hover {
+  fill: var(--coral);
+  stroke-width: 2px;
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.map-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.map-controls select {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.45rem;
+  font-family: inherit;
+}
+
+#chart-world-map svg {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.swatch-c-low    { background-color: #99d5cf; }
+.swatch-c-mid    { background-color: #fde8df; }
+.swatch-c-high   { background-color: #f4a58d; }
+.swatch-c-vhigh  { background-color: #d6492a; }
+.swatch-c-nodata { background-color: var(--map-nodata); }
 
 /* =========================================================
    MOBILE ADAPTATION (<= 768px)

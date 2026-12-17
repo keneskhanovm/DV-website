@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Map - Mapping the Impact of AI</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&amp;family=Roboto+Slab:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header>
+    <h1>The Environmental Cost of AI: Electricity, Water and Carbon</h1>
+    <p class="subtitle">Team Rakuzan &middot; Kengeskanov Madiyar 9962305, Sagymbayeva Gulim 9956191</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="index.html">Main page</a>
+    <a href="comparison.html">Comparison</a>
+    <a href="distribution.html">Distribution and Time</a>
+    <a href="map.html" class="active">Map</a>
+    <a href="about.html">About the project</a>
+    <a href="resources.html">Resources</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">☾ Dark mode</button>
+  </nav>
+
+  <main>
+    <section class="content-box">
+      <h2>Step 3: Spatial Footprint of AI Infrastructure</h2>
+      <p class="chart-takeaway">Where data centres are built determines their real carbon cost: a facility running on hydro or nuclear power emits a fraction of the CO2 of one on a coal-heavy grid.</p>
+      <p>We use a <strong>Natural Earth</strong> projection to balance area and shape distortion globally, combining a <strong>choropleth map</strong> of national grid carbon intensity (gCO2/kWh) with <strong>proportional symbols</strong> marking major cloud and AI data centre hubs sized by estimated power capacity (MW).</p>
+    </section>
+
+    <section class="chart-card">
+      <h2>Major AI hubs concentrate in grids ranging from near-zero to coal-heavy carbon intensity</h2>
+      <p class="chart-takeaway">Hover over a country to see its average electricity carbon intensity, or hover over a hub marker to inspect estimated capacity and grid profile.</p>
+
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-c-low"></span> &lt; 100 gCO2/kWh</span>
+        <span class="legend-item"><span class="legend-swatch swatch-c-mid"></span> 100&ndash;400 gCO2/kWh</span>
+        <span class="legend-item"><span class="legend-swatch swatch-c-high"></span> 400&ndash;550 gCO2/kWh</span>
+        <span class="legend-item"><span class="legend-swatch swatch-c-vhigh"></span> &gt; 550 gCO2/kWh</span>
+        <span class="legend-item"><span class="legend-swatch swatch-c-nodata"></span> No data</span>
+      </div>
+
+      <div class="map-controls">
+        <label>
+          <input type="checkbox" id="toggle-hubs" checked>
+          Show Data Centre Hub Markers (Proportional Symbols)
+        </label>
+        <label>
+          Projection:
+          <select id="projection-select">
+            <option value="naturalEarth">Natural Earth (Balanced)</option>
+            <option value="equalEarth">Equal Earth (Equal-Area)</option>
+            <option value="mercator">Mercator (Conformal)</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="chart-world-map" class="chart-container"></div>
+      <p class="chart-note">Sources: Ember Yearly Electricity Data (grid carbon intensity in gCO2/kWh), world-atlas TopoJSON boundaries (110m), and public hyperscale hub capacity estimates (MW).</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 <strong>Team Rakuzan</strong> (Kengeskanov Madiyar &amp; Sagymbayeva Gulim). Data Visualization Project.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
