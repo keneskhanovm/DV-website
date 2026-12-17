@@ -50,6 +50,57 @@
         <li>How much can we attribute to AI, and how uncertain are the estimates?</li>
       </ol>
     </section>
+
+    <section class="content-box">
+      <h2>Team Rakuzan &amp; Roles</h2>
+      <div class="table-wrapper">
+      <table class="resources-table">
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>ID</th>
+            <th>Primary Roles</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kengeskanov Madiyar</strong></td>
+            <td>9962305</td>
+            <td>Data preprocessing &amp; pipeline, D3.js distribution &amp; spatial visualizations, responsive CSS &amp; dark theme architecture</td>
+          </tr>
+          <tr>
+            <td><strong>Sagymbayeva Gulim</strong></td>
+            <td>9956191</td>
+            <td>Narrative framing &amp; research, D3.js comparison visualizations, data verification, accessibility &amp; documentation</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="content-box" id="methodology">
+      <h2>Methodology</h2>
+
+      <h3>1. Data Sources</h3>
+      <p>All metrics are drawn from public energy, environmental, and AI reporting sources documented on the <a href="resources.html">Resources</a> page, including Ember Yearly Electricity Data (grid carbon intensity in gCO2/kWh), IEA Electricity Reports (global data centre demand in TWh), and public hyperscale sustainability disclosures (PUE, WUE, and regional hub capacity in MW).</p>
+
+      <h3>2. Data Cleaning &amp; Imputation</h3>
+      <ul class="concerns-list">
+        <li><strong>Country Identifier Alignment:</strong> Country names from energy datasets were normalized and mapped to ISO 3166-1 numeric codes to join cleanly with the <code>world-atlas@2</code> 110m TopoJSON geometry.</li>
+        <li><strong>Missing Values (No Imputation on Maps):</strong> Countries without verified grid carbon intensity values are explicitly encoded as <em>No data</em> (neutral slate fill) rather than imputed with regional averages, avoiding false precision.</li>
+        <li><strong>Model Emissions Harmonization:</strong> Training carbon footprints (tCO2e) span four orders of magnitude and are plotted on a logarithmic axis in the beeswarm chart; estimated values are rounded to preserve realistic precision.</li>
+      </ul>
+
+      <h3>3. Data Processing &amp; Analysis Pipeline</h3>
+      <p>Raw tabular inputs are placed in <code>data/raw/</code> and transformed into structured JSON/summary metrics using <code>scripts/preprocess.py</code> (Python). Derived statistics such as medians, interquartile ranges (IQR), kernel density estimates (Epanechnikov KDE for violin and ridgeline plots), and stacked percentage shares are computed either during preprocessing or directly in D3.js at render time.</p>
+
+      <h3>4. Limitations &amp; Uncertainty</h3>
+      <ul class="concerns-list">
+        <li><strong>Incomplete Corporate Disclosure:</strong> AI companies do not uniformly publish training compute, energy mix, or cooling water consumption; hub capacity and model footprints reflect best-available public estimates.</li>
+        <li><strong>Forecast Uncertainty:</strong> Demand projections from 2025 to 2035 carry wide uncertainty depending on hardware efficiency gains and adoption rates, communicated explicitly via the Low–Base–High projection fan.</li>
+        <li><strong>Geographic Distortion &amp; Aggregation:</strong> National grid averages mask sub-national variation (e.g., hydroelectric vs. coal-heavy provinces). Using Natural Earth and Equal Earth projections minimizes area distortion compared to Mercator, while proportional hub bubbles prevent large landmass bias.</li>
+      </ul>
+    </section>
   </main>
 <footer>
     <div class="footer-content">
